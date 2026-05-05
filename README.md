@@ -4,25 +4,31 @@
 
 ### Distributed Deterministic HFT Market-Making Engine
 
+[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-1.80+-f74c00?style=flat-square&logo=rust)](https://www.rust-lang.org)
 [![C++17](https://img.shields.io/badge/C++-17-00599C?style=flat-square&logo=cplusplus)](https://isocpp.org)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-92_passing-brightgreen?style=flat-square)]()
-[![Latency](https://img.shields.io/badge/Strategy_Compute-431ns-ff6b6b?style=flat-square)]()
-
-*A multi-node, event-sourced trading engine with sub-microsecond strategy execution.*
-*Rust + C++ hot-path. Integer-only arithmetic. Deterministic replay. Live on Binance.*
 
 </div>
 
 ---
 
+## 📢 Attribution & Credits
+**Atomic Mesh** incorporates core architectural designs and high-performance trading logic originally developed by **[Faraone-Dev](https://github.com/Faraone-Dev)**. 
+
+This repository is an implementation based on the original work found in the Faraone-Dev repositories. We credit the original author for the implementation of the:
+*   **C++ hot-path** (atomic-hotpath)
+*   **Avellaneda-Stoikov strategy modules**
+*   **Deterministic event-sourcing architecture**
+
+---
+
 ## Overview
 
-Atomic Mesh is a high-frequency market-making system designed for institutional-grade performance. Every state change is an immutable event with a global sequence number — replaying the same events always produces the same state. The critical path uses zero floating-point arithmetic and achieves **431ns average strategy compute time** through a C++ FFI hot-path compiled with `-O3 -march=native`.
+Atomic Mesh is a high-frequency market-making system designed for institutional-grade performance[cite: 1]. Every state change is an immutable event with a global sequence number — replaying the same events always produces the same state[cite: 1]. The critical path uses zero floating-point arithmetic and achieves **431ns average strategy compute time** through a C++ FFI hot-path compiled with `-O3 -march=native`[cite: 1].
 
-> **Disclaimer** — This project is a research and engineering showcase, not production-ready trading software. It demonstrates system design, low-latency architecture, and quantitative strategy implementation. Deploying to live markets with real capital would require additional hardening: comprehensive integration testing, exchange-specific edge case handling, fault injection, independent risk infrastructure, and regulatory compliance review.
+> **Disclaimer** — This project is a research and engineering showcase, not production-ready trading software[cite: 1]. It demonstrates system design, low-latency architecture, and quantitative strategy implementation[cite: 1].
 
+---
 ---
 
 ## Architecture
